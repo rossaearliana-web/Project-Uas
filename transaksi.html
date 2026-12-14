@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sportiva | Transaksi</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="app.js" defer></script>
+</head>
+<body data-page="transactions">
+<div class="app-shell">
+    <aside class="sidebar">
+        <a href="index.html" class="brand"><span class="brand-mark">S</span><span class="brand-copy">SPORTIVA<small>Inventory &amp; Sales</small></span></a>
+        <div class="sidebar-label">MENU UTAMA</div>
+        <nav class="nav-menu" aria-label="Navigasi utama">
+            <a href="index.html"><span class="nav-icon">▦</span>Dashboard</a>
+            <a href="produk.html"><span class="nav-icon">▣</span>Produk &amp; Stok</a>
+            <a href="transaksi.html" class="active"><span class="nav-icon">⇄</span>Transaksi</a>
+            <a href="laporan.html"><span class="nav-icon">▤</span>Laporan</a>
+        </nav>
+        <div class="sidebar-note"><span class="note-icon">✦</span><strong>SPORTIVA STORE</strong><p>Kelola perlengkapan olahraga dengan lebih mudah dan teratur.</p></div>
+        <div class="sidebar-bottom"><span class="online-dot"></span> Sistem siap digunakan</div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar"><div><p class="eyebrow">PENCATATAN PENJUALAN</p><h1>Transaksi</h1><p class="page-subtitle">Catat pembelian pelanggan dan perbarui stok secara otomatis.</p></div><div class="topbar-date"><span class="date-icon">⇄</span>Penjualan Toko</div></header>
+        <section class="page-intro"><div><h2>Transaksi Penjualan</h2><p>Masukkan data pelanggan, pilih produk, lalu simpan transaksi.</p></div><div class="intro-chip">● Stok diperbarui otomatis</div></section>
+
+        <div class="transaction-layout">
+            <section class="panel transaction-form-panel">
+                <div class="panel-heading"><div><h2>Informasi Pembelian</h2><p>Isi detail transaksi pelanggan.</p></div><span class="panel-step">01 / INPUT</span></div>
+                <form id="transactionForm">
+                    <div class="form-group full-width"><label for="customerName">Nama Pembeli</label><input type="text" id="customerName" placeholder="Masukkan nama pelanggan" maxlength="60" required></div>
+                    <div class="divider-line"></div>
+                    <div class="form-grid transaction-fields">
+                        <div class="form-group"><label for="saleProduct">Pilih Produk</label><select id="saleProduct" required><option value="">Pilih produk</option></select></div>
+                        <div class="form-group"><label for="saleQty">Jumlah</label><input type="number" id="saleQty" value="1" min="1" step="1" required></div>
+                    </div>
+                    <button type="button" id="addSaleItem" class="btn btn-outline add-item-btn">＋ Tambahkan ke Keranjang</button>
+                    <div class="notice"><span>ⓘ</span><p>Pastikan jumlah pembelian tidak melebihi stok produk yang tersedia.</p></div>
+                    <div class="cart-section"><div class="cart-title"><h3>Daftar Belanja</h3><span id="cartItemCount">0 item</span></div>
+                        <div class="table-wrap"><table class="cart-table"><thead><tr><th>PRODUK</th><th>QTY</th><th>SUBTOTAL</th><th></th></tr></thead><tbody id="cartBody"><tr><td colspan="4" class="empty-cell">Belum ada produk di keranjang.</td></tr></tbody></table></div>
+                    </div>
+                    <div class="total-row"><span>Total Pembayaran</span><strong id="cartTotal">Rp0</strong></div>
+                    <button type="submit" class="btn btn-primary btn-block" id="saveTransaction">Simpan Transaksi <span>→</span></button>
+                </form>
+            </section>
+            <aside class="panel tips-panel"><div class="tips-illustration">↗</div><span class="welcome-tag">TIPS TRANSAKSI</span><h2>Penjualan tercatat, stok terpantau.</h2><p>Setiap transaksi yang disimpan akan masuk ke laporan dan mengurangi stok produk secara otomatis.</p><div class="tips-list"><div><span>01</span> Pilih produk yang dibeli pelanggan.</div><div><span>02</span> Masukkan jumlah barang.</div><div><span>03</span> Periksa total lalu simpan transaksi.</div></div><a href="laporan.html" class="text-link">Lihat laporan penjualan →</a></aside>
+        </div>
+        <footer class="footer"><span>© 2026 SPORTIVA – Inventory &amp; Sales Management</span><span>Built for better store management.</span></footer>
+    </main>
+</div>
+</body>
+</html>

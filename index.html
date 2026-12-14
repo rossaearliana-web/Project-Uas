@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sportiva | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="app.js" defer></script>
+</head>
+<body data-page="dashboard">
+<div class="app-shell">
+    <aside class="sidebar">
+        <a href="index.html" class="brand"><span class="brand-mark">S</span><span class="brand-copy">SPORTIVA<small>Inventory &amp; Sales</small></span></a>
+        <div class="sidebar-label">MENU UTAMA</div>
+        <nav class="nav-menu" aria-label="Navigasi utama">
+            <a href="index.html" class="active"><span class="nav-icon">▦</span>Dashboard</a>
+            <a href="produk.html"><span class="nav-icon">▣</span>Produk &amp; Stok</a>
+            <a href="transaksi.html"><span class="nav-icon">⇄</span>Transaksi</a>
+            <a href="laporan.html"><span class="nav-icon">▤</span>Laporan</a>
+        </nav>
+        <div class="sidebar-note"><span class="note-icon">✦</span><strong>SPORTIVA STORE</strong><p>Kelola perlengkapan olahraga dengan lebih mudah dan teratur.</p></div>
+        <div class="sidebar-bottom"><span class="online-dot"></span> Sistem siap digunakan</div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div><p class="eyebrow">RINGKASAN TOKO</p><h1>Dashboard</h1><p class="page-subtitle">Selamat datang! Berikut ringkasan aktivitas toko Anda.</p></div>
+            <div class="topbar-date"><span class="date-icon">▦</span><span id="todayDate">Memuat tanggal...</span></div>
+        </header>
+
+        <section class="welcome-panel">
+            <div class="welcome-content"><span class="welcome-tag">SPORTIVA INVENTORY SYSTEM</span><h2>Kelola toko olahraga<br>jadi lebih praktis.</h2><p>Pantau produk, stok, dan penjualan dalam satu tempat.</p><a href="produk.html" class="btn btn-light">Kelola Produk <span>→</span></a></div>
+            <div class="welcome-art" aria-hidden="true"><div class="art-circle"></div><div class="art-ball">◉</div><div class="art-line"></div><div class="art-label">PLAY<br>YOUR<br>GAME.</div></div>
+        </section>
+
+        <section class="stats-grid">
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon purple">▣</span><span class="stat-caption">INVENTARIS</span></div><p class="stat-label">Total Produk</p><h3 id="statProducts">0</h3><p class="stat-foot">Jenis produk terdaftar</p></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon blue">▤</span><span class="stat-caption">PERSEDIAAN</span></div><p class="stat-label">Total Stok</p><h3 id="statStock">0</h3><p class="stat-foot">Unit barang tersedia</p></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon orange">⇄</span><span class="stat-caption">PENJUALAN</span></div><p class="stat-label">Total Transaksi</p><h3 id="statTransactions">0</h3><p class="stat-foot">Transaksi tersimpan</p></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon green">↗</span><span class="stat-caption">PENDAPATAN</span></div><p class="stat-label">Total Penjualan</p><h3 id="statSales">Rp0</h3><p class="stat-foot">Akumulasi pendapatan</p></article>
+        </section>
+
+        <section class="content-grid">
+            <article class="panel">
+                <div class="panel-heading"><div><h2>Transaksi Terbaru</h2><p>Aktivitas penjualan terakhir di toko.</p></div><a href="laporan.html" class="text-link">Lihat semua →</a></div>
+                <div class="table-wrap"><table><thead><tr><th>Pembeli</th><th>Tanggal</th><th>Item</th><th>Total</th></tr></thead><tbody id="recentTransactions"><tr><td colspan="4" class="empty-cell">Belum ada transaksi.</td></tr></tbody></table></div>
+            </article>
+            <article class="panel low-stock-panel">
+                <div class="panel-heading"><div><h2>Stok Menipis</h2><p>Produk dengan stok 5 unit atau kurang.</p></div><span class="small-count" id="lowStockCount">0</span></div>
+                <div id="lowStockList" class="low-stock-list"><div class="empty-state">Semua stok masih aman.</div></div>
+                <a href="produk.html" class="text-link">Periksa inventaris →</a>
+            </article>
+        </section>
+
+        <footer class="footer"><span>© 2026 SPORTIVA – Inventory &amp; Sales Management</span><span>Built for better store management.</span></footer>
+    </main>
+</div>
+</body>
+</html>

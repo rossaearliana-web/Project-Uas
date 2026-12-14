@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sportiva | Produk &amp; Stok</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="app.js" defer></script>
+</head>
+<body data-page="products">
+<div class="app-shell">
+    <aside class="sidebar">
+        <a href="index.html" class="brand"><span class="brand-mark">S</span><span class="brand-copy">SPORTIVA<small>Inventory &amp; Sales</small></span></a>
+        <div class="sidebar-label">MENU UTAMA</div>
+        <nav class="nav-menu" aria-label="Navigasi utama">
+            <a href="index.html"><span class="nav-icon">▦</span>Dashboard</a>
+            <a href="produk.html" class="active"><span class="nav-icon">▣</span>Produk &amp; Stok</a>
+            <a href="transaksi.html"><span class="nav-icon">⇄</span>Transaksi</a>
+            <a href="laporan.html"><span class="nav-icon">▤</span>Laporan</a>
+        </nav>
+        <div class="sidebar-note"><span class="note-icon">✦</span><strong>SPORTIVA STORE</strong><p>Kelola perlengkapan olahraga dengan lebih mudah dan teratur.</p></div>
+        <div class="sidebar-bottom"><span class="online-dot"></span> Sistem siap digunakan</div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div><p class="eyebrow">MANAJEMEN INVENTARIS</p><h1>Produk &amp; Stok</h1><p class="page-subtitle">Kelola data produk dan persediaan barang toko.</p></div>
+            <div class="topbar-date"><span class="date-icon">▣</span>Data Inventaris</div>
+        </header>
+
+        <section class="page-intro"><div><h2>Kelola Produk Toko</h2><p>Tambahkan produk baru, perbarui informasi, dan pantau ketersediaan stok.</p></div><div class="intro-chip">● Data tersimpan otomatis</div></section>
+
+        <section class="panel form-panel">
+            <div class="panel-heading"><div><h2 id="productFormTitle">Tambah Produk Baru</h2><p>Lengkapi informasi produk pada formulir berikut.</p></div><span class="panel-step">01 / PRODUK</span></div>
+            <form id="productForm">
+                <input type="hidden" id="editProductId">
+                <div class="form-grid">
+                    <div class="form-group"><label for="productName">Nama Produk</label><input type="text" id="productName" placeholder="Contoh: Sepatu Running" maxlength="60" required></div>
+                    <div class="form-group"><label for="productCategory">Kategori Produk</label><select id="productCategory" required><option value="">Pilih kategori</option><option value="Bola">Bola</option><option value="Sepatu">Sepatu</option><option value="Peralatan">Peralatan</option><option value="Pakaian">Pakaian</option><option value="Aksesori">Aksesori</option></select></div>
+                    <div class="form-group"><label for="productPrice">Harga Produk (Rp)</label><input type="number" id="productPrice" placeholder="Contoh: 350000" min="1" step="1" required></div>
+                    <div class="form-group"><label for="productStock">Jumlah Stok</label><input type="number" id="productStock" placeholder="Contoh: 15" min="0" step="1" required></div>
+                </div>
+                <div class="form-actions"><button type="submit" id="productSubmit" class="btn btn-primary">＋ Tambah Produk</button><button type="button" id="cancelEdit" class="btn btn-outline" hidden>Batal Edit</button></div>
+            </form>
+        </section>
+
+        <section class="panel">
+            <div class="panel-heading"><div><h2>Daftar Produk</h2><p>Seluruh produk yang tercatat di inventaris SPORTIVA.</p></div><span class="count-pill" id="productCount">0 Produk</span></div>
+            <div class="inventory-summary"><div><span class="summary-label">TOTAL UNIT STOK</span><strong id="productTotalLabel">0</strong></div><div><span class="summary-label">JENIS PRODUK</span><strong id="productKinds">0</strong></div></div>
+            <div class="toolbar"><div class="search-box"><span>⌕</span><input type="search" id="productSearch" placeholder="Cari nama produk..."></div><select id="categoryFilter" aria-label="Filter kategori"><option value="">Semua Kategori</option><option value="Bola">Bola</option><option value="Sepatu">Sepatu</option><option value="Peralatan">Peralatan</option><option value="Pakaian">Pakaian</option><option value="Aksesori">Aksesori</option></select></div>
+            <div class="table-wrap"><table><thead><tr><th>NO</th><th>NAMA PRODUK</th><th>KATEGORI</th><th>HARGA</th><th>STOK</th><th>STATUS</th><th>AKSI</th></tr></thead><tbody id="productTableBody"><tr><td colspan="7" class="empty-cell">Memuat data produk...</td></tr></tbody></table></div>
+        </section>
+        <footer class="footer"><span>© 2026 SPORTIVA – Inventory &amp; Sales Management</span><span>Built for better store management.</span></footer>
+    </main>
+</div>
+</body>
+</html>
